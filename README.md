@@ -100,9 +100,11 @@ and `done`. Valid priorities are `low`, `medium`, and `high`.
    - Root Directory: `client`
    - Build Command: `npm run build`
    - Output Directory: `dist`
-   - Set `VITE_API_URL` to your Render URL ending in `/api`.
-5. Copy the Vercel production URL to Render's `CLIENT_ORIGIN` setting and redeploy
-   the backend. Render provides `PORT` automatically.
+   - Set `VITE_API_URL` to your Render URL. The client adds `/api` if it is missing,
+     so either the service URL or the URL ending in `/api` works.
+5. Set `CLIENT_ORIGIN` in Render to your Vercel production origin, for example
+   `https://your-project.vercel.app` (no trailing slash), then redeploy the backend.
+   The server removes accidental trailing slashes. Render provides `PORT` automatically.
 6. Check `https://YOUR-SERVICE.onrender.com/api/health`.
 
 ## Decisions and unfinished work

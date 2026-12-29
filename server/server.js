@@ -9,11 +9,14 @@ const taskRoutes = require('./routes/tasks');
 const { notFound, errorHandler } = require('./middleware/error');
 
 const app = express();
+const clientOrigin = (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
+  .trim()
+  .replace(/\/+$/, '');
 
 // Let the React app call this API and read JSON request bodies.
 app.use(
   cors({
-    origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173'
+    origin: clientOrigin
   })
 );
 app.use(express.json({ limit: '10kb' }));
